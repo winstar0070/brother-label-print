@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PYTHONPATH="${SCRIPT_DIR}/src${PYTHONPATH:+:${PYTHONPATH}}"
+export PYTHONPATH
+
+if [ -x "${SCRIPT_DIR}/.venv/bin/python" ] && "${SCRIPT_DIR}/.venv/bin/python" -c 'import sys' >/dev/null 2>&1; then
+  exec "${SCRIPT_DIR}/.venv/bin/python" -m brother_label_print_cli.cli "$@"
+fi
+
+exec python3 -m brother_label_print_cli.cli "$@"
